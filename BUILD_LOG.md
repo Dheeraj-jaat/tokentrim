@@ -1,0 +1,45 @@
+# Build Log (`BUILD_LOG.md`)
+
+> **Note (`TODO(user)`):** Update every day with your **real** hours worked, what you shipped/verified, what you learned, what blocked you, and what comes next. Make sure your Git commits span at least 5 distinct calendar days to match this log.
+
+## Day 1 — 2026-12-17
+**Hours worked:** TODO(user): Fill in your actual hours
+**Shipped today:** Initialized TokenTrim (Next.js App Router, strict TypeScript, Tailwind CSS, Vitest, ESLint, GitHub Actions CI), verified official 2026 pricing and tier sources across 7 providers (`src/data/models.ts`, `src/data/tiers.ts`, `PRICING_SOURCES.md`, `MODEL_TIERS.md`), built the deterministic BigInt micro-dollar cost engine (`src/lib/engine`), plain-English Zod intake + atomic Redis Lua spend cap (`src/lib/intake`, `src/lib/security`), multi-line UI + results + `/r/[id]` + `next/og` image, Supabase SQL migration with RLS, Resend email integration, and bonus CSV usage importer + embeddable widget. All 37 automated tests, `tsc --noEmit`, `eslint`, and `next build` pass locally.
+**Learned:** TODO(user): Add 1-2 honest sentences about what you learned reviewing the codebase and pricing sources today.
+**Stuck on:** TODO(user): Note any real blockers (e.g., configuring Supabase/Upstash/Resend keys or verifying live Lighthouse scores after Vercel deploy).
+**Tomorrow:** TODO(user): Note tomorrow's plan (e.g., wire cloud env vars, deploy to Vercel, test live intake edge cases, book customer conversation #1).
+
+## Day 2 — YYYY-MM-DD
+**Hours worked:** TODO(user)
+**Shipped today:** TODO(user)
+**Learned:** TODO(user)
+**Stuck on:** TODO(user)
+**Tomorrow:** TODO(user)
+
+## Day 3 — YYYY-MM-DD
+**Hours worked:** TODO(user)
+**Shipped today:** TODO(user)
+**Learned:** TODO(user)
+**Stuck on:** TODO(user)
+**Tomorrow:** TODO(user)
+
+## Day 4 — YYYY-MM-DD
+**Hours worked:** TODO(user)
+**Shipped today:** TODO(user)
+**Learned:** TODO(user)
+**Stuck on:** TODO(user)
+**Tomorrow:** TODO(user)
+
+## Day 5 — YYYY-MM-DD
+**Hours worked:** TODO(user)
+**Shipped today:** TODO(user)
+**Learned:** TODO(user)
+**Stuck on:** TODO(user)
+**Tomorrow:** TODO(user)
+
+## Day 6 — YYYY-MM-DD
+**Hours worked:** TODO(user)
+**Shipped today:** TODO(user)
+**Learned:** TODO(user)
+**Stuck on:** TODO(user)
+**Tomorrow:** TODO(user)
