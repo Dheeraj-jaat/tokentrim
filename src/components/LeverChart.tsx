@@ -62,7 +62,8 @@ export function LeverChart({
             );
             const shareOfTotal =
               totalMonthlySavingsUsd > 0
-                ? Math.round((lever.savingsUsd / totalMonthlySavingsUsd) * 100)
+                ? Math.round((lever.savingsUsd / totalMonthlySavingsUsd) * 1000) /
+                  10
                 : 0;
             return (
               <div key={lever.key} className="space-y-1">
@@ -105,7 +106,8 @@ export function LeverChart({
             {levers.map((lever) => {
               const shareOfTotal =
                 totalMonthlySavingsUsd > 0
-                  ? Math.round((lever.savingsUsd / totalMonthlySavingsUsd) * 100)
+                  ? Math.round((lever.savingsUsd / totalMonthlySavingsUsd) * 1000) /
+                    10
                   : 0;
               return (
                 <tr

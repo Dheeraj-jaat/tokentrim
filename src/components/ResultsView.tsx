@@ -249,10 +249,11 @@ export function ResultsView({
               </p>
             </div>
             <a
-              href="#save-report-section"
+              href={isPublicView ? "/" : "#save-report-section"}
               className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
             >
-              Book 15-min review <ArrowRight className="h-4 w-4" />
+              {isPublicView ? "Audit your own stack" : "Book 15-min review"}{" "}
+              <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>

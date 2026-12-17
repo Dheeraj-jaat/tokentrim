@@ -7,9 +7,11 @@
 
 ## Screenshots
 
-- `TODO(user): Add screenshot 1 — Workload Builder & Plain-English Intake`
-- `TODO(user): Add screenshot 2 — Results Card & Lever Contribution Chart`
-- `TODO(user): Add screenshot 3 — Public Shareable Report (/r/[id]) & OG Preview`
+*(Captured from the local production build; re-capture from your live Vercel URL before final submission if needed.)*
+
+1. **Plain-English Intake & Multi-Line Workload Builder:** `docs/screenshots/01-builder.png`
+2. **Results Card, Meterline High-Savings CTA & Lever Chart:** `docs/screenshots/02-results.png`
+3. **Sanitized Public Report (`/r/[id]`) & Dynamic OG Card:** `docs/screenshots/03-public-report.png` and `docs/screenshots/04-og-card.png`
 
 ## Quick Start
 
