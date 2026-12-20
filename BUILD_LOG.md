@@ -9,16 +9,16 @@
 **Stuck on:** TODO(user): Note any real blockers (e.g., configuring Supabase/Upstash/Resend keys or verifying live Lighthouse scores after Vercel deploy).
 **Tomorrow:** TODO(user): Note tomorrow's plan (e.g., wire cloud env vars, deploy to Vercel, test live intake edge cases, book customer conversation #1).
 
-## Day 2 — YYYY-MM-DD
-**Hours worked:** TODO(user)
-**Shipped today:** TODO(user)
+## Day 2 — 2026-12-19
+**Hours worked:** TODO(user): Fill in your actual hours
+**Shipped today:** Created the public GitHub repository (`https://github.com/Dheeraj-jaat/tokentrim`), walked through the live local production demo (`http://localhost:3000`), and pushed `main` (`eb0c0c5`).
 **Learned:** TODO(user)
 **Stuck on:** TODO(user)
 **Tomorrow:** TODO(user)
 
-## Day 3 — YYYY-MM-DD
-**Hours worked:** TODO(user)
-**Shipped today:** TODO(user)
+## Day 3 — 2026-12-20
+**Hours worked:** TODO(user): Fill in your actual hours
+**Shipped today:** Verified GitHub Actions CI green run (`#1`, 37/37 tests passing), added the interactive `/catalog` pricing & quality tier explorer + FAQ page, added homepage `opengraph-image.tsx`, added 1-click sample CSV loader inside the CSV import modal, and expanded Chrome E2E + unit test coverage (`38/38` tests).
 **Learned:** TODO(user)
 **Stuck on:** TODO(user)
 **Tomorrow:** TODO(user)

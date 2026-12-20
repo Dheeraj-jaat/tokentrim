@@ -19,7 +19,12 @@ export default function HomePage() {
           </Link>
 
           <div className="flex items-center gap-4 text-xs font-medium text-slate-600 dark:text-slate-400">
-            <span>7 Providers • Verified 2026 Catalog</span>
+            <Link
+              href="/catalog"
+              className="underline decoration-slate-300 underline-offset-4 hover:text-emerald-700 dark:hover:text-emerald-400"
+            >
+              7 Providers • Verified 2026 Catalog
+            </Link>
             <span className="hidden rounded-full bg-emerald-100 px-2.5 py-1 text-emerald-800 sm:inline dark:bg-emerald-950 dark:text-emerald-300">
               No login required
             </span>

@@ -117,9 +117,24 @@ async function main() {
       fullPage: false,
     });
 
-    // 8. Check /embed widget
+    // 8. Check /embed widget, /catalog, and root /opengraph-image
     await page.goto(`${BASE_URL}/embed`, { waitUntil: "networkidle" });
     await page.waitForSelector("#embed-model");
+
+    await page.goto(`${BASE_URL}/catalog`, { waitUntil: "networkidle" });
+    await page.waitForSelector("table");
+
+    const homeOgRes = await page.goto(`${BASE_URL}/opengraph-image`, {
+      waitUntil: "networkidle",
+    });
+    assert.equal(homeOgRes?.status(), 200, "Home OG image must return HTTP 200");
+
+    // 8b. Test CSV sample loader on Home page
+    await page.goto(BASE_URL, { waitUntil: "networkidle" });
+    await page.click('button:has-text("Import CSV")');
+    await page.click('button:has-text("Load sample usage CSV")');
+    await page.click('button:has-text("Populate form")');
+    await page.waitForSelector('input[value*="Imported:"]');
 
     // 9. Check Mobile 390x844 layout has zero horizontal overflow
     await page.setViewportSize({ width: 390, height: 844 });

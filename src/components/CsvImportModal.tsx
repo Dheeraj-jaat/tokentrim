@@ -119,6 +119,27 @@ export function CsvImportModal({
         </p>
 
         <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const sample = [
+                  "date,model,n_requests,n_context_tokens_total,n_generated_tokens_total",
+                  "2026-12-01,gpt-6.3-astra,40000,128000000,18000000",
+                  "2026-12-02,claude-sonnet-5-5,200000,180000000,12000000",
+                ].join("\n");
+                setCsvText(sample);
+                setHeaders(extractCsvHeaders(sample));
+                setMapping(OPENAI_DEFAULT_MAPPING);
+                setError(null);
+                setPreviewInfo("Loaded sample OpenAI/Anthropic-style usage export. Review columns below and click Populate form.");
+              }}
+              className="text-xs font-semibold text-emerald-700 underline hover:text-emerald-800 dark:text-emerald-400"
+            >
+              Load sample usage CSV
+            </button>
+          </div>
+
           <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 px-4 py-5 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800/50">
             <Upload className="h-4 w-4" aria-hidden="true" />
             <span>Choose CSV file (.csv)</span>
