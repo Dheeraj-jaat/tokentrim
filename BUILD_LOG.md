@@ -23,9 +23,9 @@
 **Stuck on:** TODO(user)
 **Tomorrow:** TODO(user)
 
-## Day 4 — YYYY-MM-DD
-**Hours worked:** TODO(user)
-**Shipped today:** TODO(user)
+## Day 4 — 2026-12-21
+**Hours worked:** TODO(user): Fill in your actual hours
+**Shipped today:** Deployed TokenTrim to Vercel (`https://tokentrim-rho.vercel.app`), verified live Mobile Lighthouse scores (Performance 96, Accessibility 100, Best Practices 100), ran live E2E production diagnostics via Vercel Runtime Logs (`permission denied` on Supabase `reports` & Upstash `/pipeline` failure from secret token formatting), added `/r/[id]/error.tsx` + OG error guard, and updated `README.md` and `LAUNCH_POST.md` with the live URL.
 **Learned:** TODO(user)
 **Stuck on:** TODO(user)
 **Tomorrow:** TODO(user)

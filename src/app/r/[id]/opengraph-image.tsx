@@ -16,9 +16,14 @@ export default async function OpenGraphImage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const record = /^[A-Za-z0-9_-]{10,32}$/.test(id)
-    ? await getRepository().getReportById(id)
-    : null;
+  let record = null;
+  if (/^[A-Za-z0-9_-]{10,32}$/.test(id)) {
+    try {
+      record = await getRepository().getReportById(id);
+    } catch {
+      record = null;
+    }
+  }
 
   const pub = record ? toPublicReport(record) : null;
   const annual = pub ? formatUsd(pub.report.annualSavingsUsd) : "$0";

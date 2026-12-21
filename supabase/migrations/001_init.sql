@@ -47,3 +47,4 @@ alter table public.leads enable row level security;
 -- which return strictly allowlisted public report projections without lead PII.
 revoke all on table public.reports from anon, authenticated;
 revoke all on table public.leads from anon, authenticated;
+grant all on table public.reports, public.leads to service_role;

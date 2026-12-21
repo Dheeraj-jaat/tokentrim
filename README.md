@@ -3,7 +3,7 @@
 **TokenTrim** is a free LLM API cost optimizer built for engineering leads and founders at AI-enabled SaaS startups who want to cut monthly token spend without sacrificing output quality. Visitors describe their workload in plain English (or enter lines manually), get an instant deterministic breakdown across 7 providers and 5 non-overlapping optimization levers, and can share a sanitized public report or book a Meterline committed-capacity review.
 
 - **GitHub Repository:** https://github.com/Dheeraj-jaat/tokentrim (CI green on `main`)
-- **Deployed URL:** `TODO(user): Add Vercel deployment URL after deploying`
+- **Deployed URL:** https://tokentrim-rho.vercel.app
 - **Demo Video:** `TODO(user): Add Loom/YouTube demo video URL`
 
 ## Screenshots

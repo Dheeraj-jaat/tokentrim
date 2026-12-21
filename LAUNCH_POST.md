@@ -13,7 +13,7 @@ That's why we built **TokenTrim** (for Meterline): a free, no-login LLM workload
 2. **Sequential, non-overlapping math**: We evaluate Model Downgrade -> Smart Routing -> Prompt Caching (enforcing real provider minimums like Gemini's 4,096-token floor and Anthropic's 5m TTL) -> Batch/Off-Peak -> Meterline's flat 20% committed capacity. Every lever sums to the exact dollar saved.
 3. **Honest edge cases**: If your stack is already lean (`<$50/mo`), TokenTrim tells you so instead of inventing fake savings.
 
-Try it free (no email required to see results): `<DEPLOYED_URL>`
+Try it free (no email required to see results): https://tokentrim-rho.vercel.app
 
 ---
 
@@ -38,4 +38,4 @@ If you downgrade from an $8/1M model to a $0.15/1M model, prompt caching saves 9
 
 If you're leaving >$1,000/mo on the table, you get a shareable `/r/[id]` breakdown (with email & company stripped) to drop in your `#eng` Slack.
 
-**5/** Try it on your real stack in 60s (plain-English intake or OpenAI/Anthropic CSV import): `<DEPLOYED_URL>`
+**5/** Try it on your real stack in 60s (plain-English intake or OpenAI/Anthropic CSV import): https://tokentrim-rho.vercel.app
