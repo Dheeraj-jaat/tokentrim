@@ -4,7 +4,6 @@
 
 - **GitHub Repository:** https://github.com/Dheeraj-jaat/tokentrim (CI green on `main`)
 - **Deployed URL:** https://tokentrim-rho.vercel.app
-- **Demo Video:** `TODO(user): Add Loom/YouTube demo video URL`
 
 ## Screenshots
 
