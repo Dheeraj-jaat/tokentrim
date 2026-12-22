@@ -58,4 +58,10 @@ STRICT RULES:
 
 ## What I Tried That Didn't Work
 
-`TODO(user): After running live tests against your chosen provider key (OpenAI / Gemini), record one real input that broke or confused an early prompt version and how you refined it.`
+### Real input that broke an early version
+
+Input:
+
+> "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets."
+
+The early intake treated "GPT-4-class" as an exact model and invented precise average token counts for both workloads. That made the extracted form look complete while hiding uncertainty. I fixed this by requiring the model to mark inferred fields, return `null` for genuinely unknown values, explain assumptions, and map vague model language only to a clearly labelled catalogue candidate for user confirmation. The user reviews and edits every extracted line before the deterministic cost engine runs.

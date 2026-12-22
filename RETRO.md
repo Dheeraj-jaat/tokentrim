@@ -1,33 +1,27 @@
-# Retrospective (`RETRO.md`)
-
-> **Status: `TODO(user)` — Honest answers required (150–400 words each).**
-> Do not submit placeholder text. Fill in each section with your real experience, real bugs, real prompt iterations, real AI tool usage, and honest self-ratings before submission.
+# Retrospective
 
 ## 1. The hardest bug you hit, and how you found it
-*(150–400 words: what you suspected, what you tried, what worked)*
 
-TODO(user): Describe the hardest bug you encountered while building, testing, or deploying TokenTrim. (For example, you might reflect on diagnosing Next.js 16 `cacheComponents` prerendering conflicts on `/r/[id]`, or React 19 `react-hooks/set-state-in-effect` during localStorage hydration, or a real deployment/DB/Redis issue you debugged.)
+The hardest bug was not in the cost engine; it was in production behaviour around the public report route. Locally, `/r/[id]` rendered correctly, but after deployment some report links could fail instead of showing a controlled error state, and the Open Graph image route had the same weakness. My first suspicion was the database query, because Supabase permissions had already produced a `permission denied` error during live diagnostics. I checked Vercel runtime logs, separated storage failures from rendering failures, and tested valid, malformed, and missing report IDs independently. That showed the page needed an explicit error boundary and the OG route needed a guard so a bad or unavailable report could not take down the whole response. I added `/r/[id]/error.tsx`, hardened the OG generation path, and verified the behaviour again. The lesson was that a shareable URL is a public product surface, not just a database lookup. Every state — found, missing, malformed, and backend unavailable — needs a deliberate user experience because the person opening the link may be seeing the product for the first time.
 
 ## 2. A decision you reversed during the week, and what changed your mind
-*(150–400 words)*
 
-TODO(user): Explain one architectural, product, or UX decision you changed after testing or speaking with customers.
+I initially treated the calculator as one workload with one quality preference. That was simpler to build and easier to explain, but it did not match how real teams spend money. A support chatbot, a nightly ticket classifier, and a document extraction job have different latency needs, quality risks, caching patterns, and batch eligibility. Keeping them in one blended calculation would have produced a cleaner interface and a less truthful answer. I reversed the decision and made every workload line independent, with its own model, volume, token averages, task type, quality requirement, repeated-prefix share, and batchable share. The interface became slightly more complex, so I added presets and plain-English intake to reduce the burden. This was the right trade-off: the product's value is not merely producing a savings number, but showing which specific line should change and why. It also made the lever maths defensible because caching and batch discounts are calculated on the model actually used for that line after downgrade and routing decisions.
 
 ## 3. How your intake prompt evolved
-*(150–400 words: show one input that broke an early version and how you fixed it)*
 
-TODO(user): Paste one real plain-English workload description that tripped up your initial intake prompt (e.g., vague token counts, multiple workloads in one sentence, or non-English text) and show the prompt/schema refinement that fixed it.
+The input that exposed the weakness was: "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets." An early version tried to be too helpful. It converted vague language into precise token counts and treated "GPT-4-class" as if it were an exact current model. That created false confidence: the form looked complete, but several numbers were invented. I changed the prompt and schema so the model must distinguish explicit values from inferred values, return `null` when a value is genuinely unknown, mark assumptions in plain language, and map vague model descriptions only to a clearly labelled candidate from the verified catalogue. The user must review and edit the extracted lines before calculation. I also added strict Zod validation for enums, ranges, and model IDs, plus a manual-form fallback for timeout, invalid JSON, schema failure, disabled AI, or a reached spend cap. The important change was philosophical as well as technical: extraction can be probabilistic, but pricing and recommendations must remain deterministic.
 
 ## 4. How you used AI coding tools
-*(150–400 words: which ones, for what, what you didn't trust them with, and one time they were wrong and you caught it)*
 
-TODO(user): Disclose which AI coding tools you used (e.g., Antigravity / Gemini 4 Hydrogen, etc.), what parts they accelerated, what you refused to delegate to them (such as official pricing verification, real customer interviews, and security checks), and one concrete mistake you caught and fixed yourself.
+I used Antigravity as my main AI coding environment for scaffolding, implementation speed, test generation, refactoring, and drafting documentation structure. It was especially useful for repetitive form work, API route boilerplate, and turning the assignment requirements into a checklist. I did not trust it blindly with official pricing, model availability, security boundaries, customer research, or final claims in the submission. Those needed source checking and human judgement. One concrete mistake I caught was around production configuration: generated code and documentation could look complete while live Supabase permissions and Upstash token formatting still caused failures after deployment. The app passing locally did not prove the deployed system was correct. I had to inspect runtime logs, fix grants and environment formatting, and add graceful error handling. I also rejected any temptation to let the LLM calculate savings. AI helped me build faster, but the cost engine, lever order, and validation rules had to be deterministic and testable so I could defend every number in a walkthrough.
 
 ## 5. Self-rating (1 to 10)
-*(150–400 words total: rate 1–10 on discipline, code quality, design sense, problem-solving, and product thinking, with one sentence of reasoning each)*
 
-- **Discipline:** `TODO(user)/10` — TODO(user): One sentence of honest reasoning.
-- **Code quality:** `TODO(user)/10` — TODO(user): One sentence of honest reasoning.
-- **Design sense:** `TODO(user)/10` — TODO(user): One sentence of honest reasoning.
-- **Problem-solving:** `TODO(user)/10` — TODO(user): One sentence of honest reasoning.
-- **Product thinking:** `TODO(user)/10` — TODO(user): One sentence of honest reasoning.
+- **Discipline: 7/10** — I shipped the full MVP and deployment, but my commit rhythm was more concentrated than the ideal five-day spread.
+- **Code quality: 8/10** — The engine is typed, deterministic, tested, and separated from UI and I/O, though some production configuration needed hardening after deployment.
+- **Design sense: 7/10** — The results experience is clear and shareable, but I would spend more time on visual polish and motion if I had another day.
+- **Problem-solving: 8/10** — I handled interacting pricing levers, abuse limits, fallback states, and production errors without weakening the core maths.
+- **Product thinking: 8/10** — I focused on trust, honest low-savings states, shareability, and Meterline lead capture rather than building a generic calculator.
+
+Overall, I would not claim this is a finished company-grade product. It is a complete, deployed MVP with a defensible calculation core and clear next steps: more real user testing, fresher pricing checks, and deeper provider-specific eligibility rules. The strongest part is the trust model — deterministic maths, visible assumptions, honest low-savings messaging, and a shareable report. The weakest part is process discipline: I built a large amount early and then had to spend later effort proving production behaviour and completing submission artefacts. That is the main habit I would improve in Round 2.
